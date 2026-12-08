@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qorbozor — Elektron e'lonlar va xizmatlar katalogi</title>
+  <meta name="description" content="Qorbozor — e'lonlar va xizmatlarni topish, joylash va solishtirish uchun elektron katalog." />
+  <meta name="author" content="Hasanboy Joraboyzoda" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Qor yog'ishi -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="Qorbozor bosh sahifa">
+        <span class="logo__icon">❄</span>
+        <span class="logo__text">Qor<b>bozor</b></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#categories" class="nav__link">Kategoriyalar</a>
+        <a href="#catalog" class="nav__link">E'lonlar</a>
+        <a href="#services" class="nav__link">Xizmatlar</a>
+        <a href="#how" class="nav__link">Qanday ishlaydi</a>
+        <a href="#" class="btn btn--primary nav__add" data-action="add">＋ E'lon berish</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="themeToggle" title="Mavzuni almashtirish" aria-label="Mavzuni almashtirish">
+          <span class="icon-btn__sun">☀</span><span class="icon-btn__moon">☾</span>
+        </button>
+        <button class="icon-btn" id="favOpen" title="Sevimlilar" aria-label="Sevimlilar">
+          ♥<span class="badge" id="favCount">0</span>
+        </button>
+        <button class="btn btn--primary" id="addOpen">
+          <span>＋</span> E'lon berish
+        </button>
+        <button class="burger" id="burger" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <span class="chip chip--glow">❄ Qishki chegirmalar mavsumi</span>
+        <h1 class="hero__title">
+          Kerakli narsani toping,<br />
+          <span class="gradient-text">xizmatni bir zumda buyurtma qiling</span>
+        </h1>
+        <p class="hero__subtitle">
+          Minglab e'lonlar va ishonchli ustalar bitta katalogda. Qidiring, solishtiring va to'g'ridan-to'g'ri bog'laning.
+        </p>
+
+        <form class="search glass" id="heroSearch" autocomplete="off">
+          <div class="search__field search__field--grow">
+            <span class="search__icon">⌕</span>
+            <input type="search" id="heroQuery" placeholder="Masalan: iPhone, kvartira, santexnik..." />
+          </div>
+          <div class="search__field">
+            <select id="heroCategory" aria-label="Kategoriya"></select>
+          </div>
+          <div class="search__field">
+            <select id="heroCity" aria-label="Shahar"></select>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit">Qidirish</button>
+        </form>
+
+        <div class="hero__tags" id="popularTags"></div>
+
+        <div class="stats">
+          <div class="stat glass"><b data-count="12480">0</b><span>Faol e'lonlar</span></div>
+          <div class="stat glass"><b data-count="3250">0</b><span>Xizmat ko'rsatuvchilar</span></div>
+          <div class="stat glass"><b data-count="14">0</b><span>Viloyatlar</span></div>
+          <div class="stat glass"><b data-count="98">0</b><span>% mamnun mijozlar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Kategoriyalar ===== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">Mashhur kategoriyalar</h2>
+          <p class="section__text">Bo'limni tanlang — katalog avtomatik filtrlanadi</p>
+        </div>
+        <div class="categories" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Katalog ===== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">E'lonlar katalogi</h2>
+          <p class="section__text">Filtrlar yordamida aynan o'zingizga keragini toping</p>
+        </div>
+
+        <div class="catalog">
+          <!-- Filtrlar -->
+          <aside class="filters glass" id="filters">
+            <div class="filters__head">
+              <h3>Filtrlar</h3>
+              <button class="link-btn" id="resetFilters" type="button">Tozalash</button>
+            </div>
+
+            <label class="field">
+              <span>Kalit so'z</span>
+              <input type="search" id="fQuery" placeholder="Nima qidiryapsiz?" />
+            </label>
+
+            <div class="field">
+              <span>Turi</span>
+              <div class="segmented" id="fType">
+                <button type="button" data-value="all" class="active">Barchasi</button>
+                <button type="button" data-value="elon">E'lonlar</button>
+                <button type="button" data-value="xizmat">Xizmatlar</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Kategoriya</span>
+              <select id="fCategory"></select>
+            </label>
+
+            <label class="field">
+              <span>Shahar</span>
+              <select id="fCity"></select>
+            </label>
+
+            <div class="field">
+              <span>Narx (so'm)</span>
+              <div class="field__row">
+                <input type="number" id="fMin" placeholder="dan" min="0" />
+                <input type="number" id="fMax" placeholder="gacha" min="0" />
+              </div>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="fFeatured" />
+              <span class="check__box"></span>
+              Faqat TOP e'lonlar
+            </label>
+            <label class="check">
+              <input type="checkbox" id="fNew" />
+              <span class="check__box"></span>
+              Faqat yangi holatdagi
+            </label>
+          </aside>
+
+          <!-- Natijalar -->
+          <div class="results">
+            <div class="toolbar glass">
+              <button class="btn btn--ghost btn--sm filters-toggle" id="filtersToggle" type="button">☰ Filtrlar</button>
+              <p class="toolbar__count"><b id="resultCount">0</b> ta natija</p>
+              <div class="toolbar__right">
+                <select id="sort" aria-label="Saralash">
+                  <option value="new">Avval yangilari</option>
+                  <option value="cheap">Avval arzonlari</option>
+                  <option value="expensive">Avval qimmatlari</option>
+                  <option value="popular">Ko'p ko'rilgan</option>
+                  <option value="rating">Reyting bo'yicha</option>
+                </select>
+                <div class="view-toggle" id="viewToggle">
+                  <button type="button" data-view="grid" class="active" title="Panjara">▦</button>
+                  <button type="button" data-view="list" title="Ro'yxat">☰</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="active-filters" id="activeFilters"></div>
+
+            <div class="cards" id="cards"></div>
+
+            <div class="empty glass hidden" id="empty">
+              <div class="empty__icon">☃</div>
+              <h3>Hech narsa topilmadi</h3>
+              <p>Filtrlarni o'zgartirib ko'ring yoki birinchi bo'lib e'lon joylang.</p>
+              <button class="btn btn--primary" id="emptyAdd" type="button">E'lon berish</button>
+            </div>
+
+            <div class="more">
+              <button class="btn btn--ghost" id="loadMore" type="button">Ko'proq ko'rsatish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Xizmatlar ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">Eng yaxshi xizmat ko'rsatuvchilar</h2>
+          <p class="section__text">Yuqori reytingli, tekshirilgan mutaxassislar</p>
+        </div>
+        <div class="providers" id="providers"></div>
+      </div>
+    </section>
+
+    <!-- ===== Qanday ishlaydi ===== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">Qanday ishlaydi?</h2>
+          <p class="section__text">Uch oddiy qadam</p>
+        </div>
+        <div class="steps">
+          <div class="step glass reveal">
+            <span class="step__num">01</span>
+            <div class="step__icon">⌕</div>
+            <h3>Qidiring</h3>
+            <p>Kategoriya, shahar va narx bo'yicha filtrlab, kerakli e'lon yoki xizmatni toping.</p>
+          </div>
+          <div class="step glass reveal">
+            <span class="step__num">02</span>
+            <div class="step__icon">✉</div>
+            <h3>Bog'laning</h3>
+            <p>Sotuvchi yoki usta bilan to'g'ridan-to'g'ri telefon orqali kelishing.</p>
+          </div>
+          <div class="step glass reveal">
+            <span class="step__num">03</span>
+            <div class="step__icon">✓</div>
+            <h3>Kelishuvni yoping</h3>
+            <p>Xavfsiz uchrashing, mahsulotni tekshiring va baho qoldiring.</p>
+          </div>
+        </div>
+
+        <div class="cta glass reveal">
+          <div>
+            <h3>Sotadigan narsangiz yoki xizmatingiz bormi?</h3>
+            <p>E'lonni bir daqiqada bepul joylang — minglab xaridorlar ko'radi.</p>
+          </div>
+          <button class="btn btn--primary btn--lg" id="ctaAdd" type="button">Bepul e'lon berish</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo"><span class="logo__icon">❄</span><span class="logo__text">Qor<b>bozor</b></span></a>
+        <p>Elektron e'lonlar va xizmatlar katalogi. Qish bo'lsa ham, savdo issiq!</p>
+      </div>
+      <div class="footer__col">
+        <h4>Bo'limlar</h4>
+        <a href="#categories">Kategoriyalar</a>
+        <a href="#catalog">E'lonlar</a>
+        <a href="#services">Xizmatlar</a>
+      </div>
+      <div class="footer__col">
+        <h4>Yordam</h4>
+        <a href="#how">Qanday ishlaydi</a>
+        <a href="#" data-action="add">E'lon berish</a>
+        <a href="#" data-action="fav">Sevimlilar</a>
+      </div>
+      <div class="footer__col">
+        <h4>Aloqa</h4>
+        <span>Toshkent, O'zbekiston</span>
+        <span>info@qorbozor.uz</span>
+        <span>+998 71 000 00 00</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Qorbozor. Barcha huquqlar himoyalangan.</span>
+      <span>Muallif: <b>Hasanboy Joraboyzoda</b></span>
+    </div>
+  </footer>
+
+  <!-- ===== Batafsil modal ===== -->
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog glass" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== E'lon qo'shish modal ===== -->
+  <div class="modal" id="addModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--form glass" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      <h2 id="addTitle" class="modal__title">Yangi e'lon joylash</h2>
+      <form id="addForm" class="form" novalidate>
+        <div class="field">
+          <span>Turi</span>
+          <div class="segmented" id="addType">
+            <button type="button" data-value="elon" class="active">E'lon (sotish)</button>
+            <button type="button" data-value="xizmat">Xizmat</button>
+          </div>
+        </div>
+        <label class="field">
+          <span>Sarlavha *</span>
+          <input name="title" required minlength="5" maxlength="80" placeholder="Masalan: Samsung Galaxy S24, yangi" />
+          <small class="field__error"></small>
+        </label>
+        <div class="field__row">
+          <label class="field">
+            <span>Kategoriya *</span>
+            <select name="category" id="addCategory" required></select>
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Shahar *</span>
+            <select name="city" id="addCity" required></select>
+            <small class="field__error"></small>
+          </label>
+        </div>
+        <div class="field__row">
+          <label class="field">
+            <span>Narx (so'm) *</span>
+            <input name="price" type="number" min="0" required placeholder="0 — kelishiladi" />
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Holati</span>
+            <select name="condition">
+              <option value="Yangi">Yangi</option>
+              <option value="Ishlatilgan">Ishlatilgan</option>
+              <option value="—">Ahamiyatsiz</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Tavsif *</span>
+          <textarea name="description" rows="4" required minlength="20" maxlength="600" placeholder="Batafsil yozing: holati, xususiyatlari, shartlar..."></textarea>
+          <small class="field__error"></small>
+        </label>
+        <div class="field__row">
+          <label class="field">
+            <span>Ismingiz *</span>
+            <input name="seller" required minlength="2" placeholder="Ism" />
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Telefon *</span>
+            <input name="phone" type="tel" required placeholder="+998 90 123 45 67" />
+            <small class="field__error"></small>
+          </label>
+        </div>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">E'lonni joylash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Sevimlilar drawer ===== -->
+  <aside class="drawer" id="favDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close></div>
+    <div class="drawer__panel glass">
+      <div class="drawer__head">
+        <h3>♥ Sevimlilar</h3>
+        <button class="modal__close" data-close aria-label="Yopish">✕</button>
+      </div>
+      <div class="drawer__list" id="favList"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="toTop" aria-label="Yuqoriga">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
